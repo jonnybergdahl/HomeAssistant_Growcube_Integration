@@ -1,6 +1,7 @@
 {
   "title": "GrowCube",
   "config": {
+    "flow_title": "{name}",
     "step": {
       "user": {
         "description": "Select GrowCube device",
@@ -10,6 +11,9 @@
         "data_description": {
           "host": "The hostname or IP address of the GrowCube device."
         }
+      },
+      "discovery_confirm": {
+        "description": "Do you want to add the GrowCube at {host}?"
       }
     },
     "error": {
@@ -17,7 +21,8 @@
       "unknown": "Unexpected error"
     },
     "abort": {
-      "already_configured": "Device is already configured"
+      "already_configured": "Device is already configured",
+      "cannot_connect": "Failed to connect"
     }
   }
 }

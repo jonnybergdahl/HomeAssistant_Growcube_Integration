@@ -21,17 +21,42 @@ class GrowcubeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Growcube config flow."""
     VERSION = 1
 
+    _discovered_host: str
+
     async def async_step_dhcp(self, discovery_info: DhcpServiceInfo) -> ConfigFlowResult:
         """Handle DHCP discovery flow."""
         host = discovery_info.ip
-        # Validate device by connecting and getting device_id
+
+        # The device ID is the last three bytes of the MAC address, so a
+        # configured device is recognised without connecting to it. It only
+        # serves one client, and the integration already holds that slot.
+        await self.async_set_unique_id(str(int(discovery_info.macaddress[-6:], 16)))
+        self._abort_if_unique_id_configured(updates={CONF_HOST: host})
+
+        # Other ESP devices match the DHCP patterns too, so check that this
+        # really is a Growcube
         result, device_id_or_error = await GrowcubeDataCoordinator.get_device_id(host)
         if not result:
             return self.async_abort(reason="cannot_connect")
 
         await self.async_set_unique_id(device_id_or_error)
         self._abort_if_unique_id_configured(updates={CONF_HOST: host})
-        return self.async_create_entry(title=host, data={CONF_HOST: host})
+
+        self._discovered_host = host
+        self.context["title_placeholders"] = {"name": host}
+        return await self.async_step_discovery_confirm()
+
+    async def async_step_discovery_confirm(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Ask the user before adding a discovered device."""
+        if user_input is not None:
+            return self.async_create_entry(title=self._discovered_host,
+                                           data={CONF_HOST: self._discovered_host})
+
+        self._set_confirm_only()
+        return self.async_show_form(
+            step_id="discovery_confirm",
+            description_placeholders={"host": self._discovered_host},
+        )
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Handle a flow initialized by the user."""
@@ -45,7 +70,9 @@ class GrowcubeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             # return self._show_form(errors)
             return await self._show_form(errors)
 
-        await self.async_set_unique_id(device_id)
+        # A discovered device waiting for confirmation must not block adding
+        # the same device by hand
+        await self.async_set_unique_id(device_id, raise_on_progress=False)
         self._abort_if_unique_id_configured(updates=user_input)
 
         return self.async_create_entry(title=user_input[CONF_HOST],

@@ -4,17 +4,16 @@
     "codeowners": ["@jonnybergdahl"],
     "config_flow": true,
     "dependencies": [],
-    "documentation": "https://github.com/jonnybergdahl/homeassistant_growcube",
-    "iot_class": "local_push",
-    "issue_tracker": "https://github.com/jonnybergdahl/homeassistant_growcube/issues",
-    "requirements": [
-      "growcube-client==1.3.0"
-    ],
     "dhcp": [
       {
-        "hostname": "ESP_*",
-        "macaddress": "Espressif"
+        "hostname": "esp_[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]"
       }
+    ],
+    "documentation": "https://github.com/jonnybergdahl/HomeAssistant_Growcube_Integration",
+    "iot_class": "local_push",
+    "issue_tracker": "https://github.com/jonnybergdahl/HomeAssistant_Growcube_Integration/issues",
+    "requirements": [
+      "growcube-client==1.3.0"
     ],
     "version": "2.0.1"
 }

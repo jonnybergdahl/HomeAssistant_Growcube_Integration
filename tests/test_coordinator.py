@@ -179,6 +179,22 @@ async def test_disconnect_cancels_reconnect_task(hass):
         coordinator.client.disconnect.assert_called_once()
 
 
+async def test_scheduled_watering_sends_duration_before_interval(hass):
+    """The device takes the duration in seconds first, then the interval in hours."""
+    with patch("custom_components.growcube.coordinator.GrowcubeClient") as mock_client:
+        coordinator = GrowcubeDataCoordinator("192.168.1.100", hass)
+
+        await coordinator.handle_set_manual_watering(Channel.Channel_C, duration=6, interval=48)
+
+        mock_client.return_value.send_command.assert_called_once()
+        command = mock_client.return_value.send_command.call_args.args[0]
+        channel, mode, duration, interval = command.message.split("@")
+        assert channel == str(Channel.Channel_C.value)
+        assert mode == str(WateringMode.Scheduled.value)
+        assert duration == "6s"
+        assert interval == "48"
+
+
 async def test_connect_completes_the_real_handshake(hass, socket_enabled):
     """End to end against a stand-in device, using the real client.
 
