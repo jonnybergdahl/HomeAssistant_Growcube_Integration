@@ -27,7 +27,7 @@ Or add it by hand:
 
 No restart is needed. Home Assistant goes straight to the setup flow described below.
 
-> On Home Assistant 2026.10 or older, use HACS instead: in HACS, open the menu (⋮) > **Custom repositories**, add the repository URL above with the type **Integration**, then search for **Elecrow GrowCube**, click **Download**, and restart Home Assistant.
+> On Home Assistant 2025.2 to 2026.10, use HACS instead: in HACS, open the menu (⋮) > **Custom repositories**, add the repository URL above with the type **Integration**, then search for **Elecrow GrowCube**, click **Download**, and restart Home Assistant. Older versions aren't supported.
 
 ### Manual
 

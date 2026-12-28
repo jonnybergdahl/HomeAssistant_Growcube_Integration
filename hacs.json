@@ -1,5 +1,5 @@
 {
     "name": "Elecrow GrowCube",
     "render_readme": true,
-    "country": "SE"
+    "homeassistant": "2025.2.0"
   }
