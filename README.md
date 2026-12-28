@@ -1,5 +1,3 @@
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
-
 # Elecrow GrowCube integration for Home Assistant
 This is an integration for using [Elecrow GrowCube](https://shrsl.com/4qit4) devices in Home Assistant.
 
@@ -11,50 +9,55 @@ __Disclosure__: This is an affiliate link for [Hands on Katie](https://handsonka
 
 ## Installation
 
-### Install integration
+### Marketplace (recommended)
 
-Click the button to add this repository to HACS.
+Elecrow GrowCube isn't listed in the Home Assistant Marketplace yet, so you add this repository to it as a custom repository first (Home Assistant 2026.11 or newer).
+
+Click the button to open this repository in the Marketplace, and confirm when Home Assistant asks to add it as a custom repository:
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jonnybergdahl&category=Integration&repository=HomeAssistant_Growcube_Integration)
 
-Then restart Home Assistant.
+Or add it by hand:
 
-You can also do the above manually:
-1. Open the Home Assistant web interface and navigate to the HACS store.
-2. Click on the "Integrations" tab.
-3. Click on the three dots in the top right corner and select "Custom repositories".
-4. Enter the URL (`https://github.com/jonnybergdahl/HomeAssistant_Growcube_Integration`) and select "Integration" as the category.
-5. Click "Add".
-6. Once the repository has been added, you should see the Elecrow GrowCube integration listed in the HACS store.
-7. Click on the integration and then click "Install".
-8. Restart Home Assistant.
+1. Go to **Settings** > **Marketplace**
+2. Open the menu (⋮) in the top right corner and select **Custom repositories**
+3. Enter `https://github.com/jonnybergdahl/HomeAssistant_Growcube_Integration` as the repository, select **Integration** as the type, and select **Add**
+4. Search for **Elecrow GrowCube** and open it
+5. Select **Install**, check the version, and select **Install** again
 
-### Add a Growcube device
+No restart is needed. Home Assistant goes straight to the setup flow described below.
 
-Click the button to add a Growcube device to Home Assistant.
+> On Home Assistant 2026.10 or older, use HACS instead: in HACS, open the menu (⋮) > **Custom repositories**, add the repository URL above with the type **Integration**, then search for **Elecrow GrowCube**, click **Download**, and restart Home Assistant.
+
+### Manual
+
+1. Copy the `custom_components/growcube` folder into your Home Assistant `config/custom_components/` directory
+2. Restart Home Assistant
+
+## Setup
+
+> Close the phone app first, since a GrowCube can only be connected to one client at a time.
+
+Home Assistant can discover a GrowCube on your network. It then shows up under **Settings** > **Devices & services** as a discovered device. Select **Add** to set it up.
+
+Otherwise, click the button to add a GrowCube to Home Assistant.
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=growcube)
 
-Click OK when it asks if you want to setup the Elecrow Growcube integration.
+Click **OK** when Home Assistant asks if you want to set up Elecrow GrowCube.
 
 ![wizard1.png](https://raw.githubusercontent.com/jonnybergdahl/HomeAssistant_Growcube_Integration/main/images/wizard1.png)
 
-Enter the IP address of the Growcube device and click Submit.
+Enter the host name or IP address of the GrowCube and click **Submit**.
 
 ![wizard2.png](https://raw.githubusercontent.com/jonnybergdahl/HomeAssistant_Growcube_Integration/main/images/wizard2.png)
 
-> Remember to close down the phone app before this step to avoid connection issues.
+You can also set it up manually:
 
-You can also do this manually:
-
-1. Open the Home Assistant web interface.
-2. Click on "Configuration" in the left-hand menu.
-3. Click on "Integrations".
-4. Click on the "+" button in the bottom right corner.
-5. Search for "GrowCube" and click on it.
-6. Enter the IP address (or host name) of the device.
-
-And that's it! Once you've added your GrowCube device, you should be able to see its status and control it from the Home Assistant web interface.
+1. Go to **Settings** > **Devices & services** > **Add integration**
+2. Search for **Elecrow GrowCube**
+3. Enter the host name or IP address of the GrowCube
+4. Click **Submit**
 
 ## Getting help
 
