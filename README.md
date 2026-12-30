@@ -11,23 +11,19 @@ __Disclosure__: This is an affiliate link for [Hands on Katie](https://handsonka
 
 ### Marketplace (recommended)
 
-Elecrow GrowCube isn't listed in the Home Assistant Marketplace yet, so you add this repository to it as a custom repository first (Home Assistant 2026.11 or newer).
+Elecrow GrowCube is available in the Home Assistant Marketplace (Home Assistant 2026.11 or newer).
 
-Click the button to open this repository in the Marketplace, and confirm when Home Assistant asks to add it as a custom repository:
+1. Go to **Settings** > **Marketplace**
+2. Search for **Elecrow GrowCube** and open it
+3. Select **Install**, check the version, and select **Install** again
+
+Or click the button to open Elecrow GrowCube directly in the Marketplace:
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jonnybergdahl&category=Integration&repository=HomeAssistant_Growcube_Integration)
 
-Or add it by hand:
-
-1. Go to **Settings** > **Marketplace**
-2. Open the menu (⋮) in the top right corner and select **Custom repositories**
-3. Enter `https://github.com/jonnybergdahl/HomeAssistant_Growcube_Integration` as the repository, select **Integration** as the type, and select **Add**
-4. Search for **Elecrow GrowCube** and open it
-5. Select **Install**, check the version, and select **Install** again
-
 No restart is needed. Home Assistant goes straight to the setup flow described below.
 
-> On Home Assistant 2025.2 to 2026.10, use HACS instead: in HACS, open the menu (⋮) > **Custom repositories**, add the repository URL above with the type **Integration**, then search for **Elecrow GrowCube**, click **Download**, and restart Home Assistant. Older versions aren't supported.
+> On Home Assistant 2025.2 to 2026.10, install Elecrow GrowCube through HACS instead: search for **Elecrow GrowCube**, click **Download**, then restart Home Assistant. Older versions aren't supported.
 
 ### Manual
 
